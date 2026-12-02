@@ -1,0 +1,17 @@
+const express = require('express');
+const c = require('../controllers/adminController');
+const auth = require('../middleware/authMiddleware');
+const role = require('../middleware/roleMiddleware');
+const router = express.Router();
+router.use(auth, role('ADMIN'));
+router.get('/users', c.listUsers);
+router.get('/elections', c.listElections);
+router.post('/elections', c.createElection);
+router.patch('/elections/:electionId/status', c.updateElectionStatus);
+router.patch('/elections/:electionId/publish-results', c.publishResults);
+router.get('/parties', c.listParties);
+router.post('/parties', c.createParty);
+router.post('/elections/:electionId/candidates', c.createCandidate);
+router.get('/elections/:electionId/eligibility', c.listEligibility);
+router.post('/elections/:electionId/eligibility', c.assignEligibility);
+module.exports = router;
